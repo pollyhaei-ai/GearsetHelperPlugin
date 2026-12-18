@@ -48,18 +48,10 @@ public sealed class Plugin : IDalamudPlugin {
 	internal ITextureProvider TextureProvider { get; init; }
 
 	[PluginService]
-	internal IGameInteropProvider Interop { get; init; }
-
-	[PluginService]
 	internal IObjectTable ObjectTable { get; init; }
 
 	[PluginService]
-	internal ISigScanner SigScanner { get; init; }
-
-	[PluginService]
 	internal IPluginLog Logger { get; init; }
-
-	//internal GameFunctions Functions { get; }
 
 	internal Localization Localization { get; }
 
@@ -89,7 +81,6 @@ public sealed class Plugin : IDalamudPlugin {
 		Data.LoadSheets(DataManager!.Excel);
 		Data.LoadFoodAsync();
 
-		//Functions = new GameFunctions(this);
 		Exporter = new Exporter(this);
 		Ui = new PluginUI(this);
 
@@ -100,12 +91,16 @@ public sealed class Plugin : IDalamudPlugin {
 		Interface.LanguageChanged -= ApplyLanguage;
 		Ui.Dispose();
 		Exporter.Dispose();
-		//Functions.Dispose();
 	}
 
 	private void ApplyLanguage(string langCode) {
 		if (string.IsNullOrEmpty(langCode))
 			Localization.SetupWithUiCulture();
+		// Dalamud may report Traditional Chinese as "zh" (or zh-TW/zh-HK)
+		// instead of "tw"; this build only ships a Traditional Chinese
+		// translation, so map every zh variant onto it.
+		else if (langCode.StartsWith("zh", System.StringComparison.OrdinalIgnoreCase))
+			Localization.SetupWithLangCode("tw");
 		else
 			Localization.SetupWithLangCode(langCode);
 	}

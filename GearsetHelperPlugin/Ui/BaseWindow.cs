@@ -58,7 +58,7 @@ internal abstract class BaseWindow : IDisposable {
 	private bool MedicineFocused = false;
 
 	protected byte SelectedLevelSync = 100;
-	protected uint SelectedIlvlSync = 795;
+	protected uint SelectedIlvlSync = 0;
 
 	protected uint SelectedGroupBonus = 0;
 
@@ -738,7 +738,7 @@ internal abstract class BaseWindow : IDisposable {
 
 				int ilvlsync = (int) (SelectedIlvlSync == 0 ? CachedSet.ILvlSync : SelectedIlvlSync);
 				if (ImGui.InputInt(Localization.Localize("gui.ilvl-sync", "Item Level Sync"), ref ilvlsync, 5, 10)) {
-					SelectedIlvlSync = (uint) Math.Clamp(ilvlsync, 5, 795);
+					SelectedIlvlSync = (uint) Math.Clamp(ilvlsync, 5, 999);
 					if (CachedSet.UpdateSync(SelectedLevelSync, SelectedIlvlSync))
 						CachedSet.Recalculate();
 				}
@@ -976,10 +976,6 @@ internal abstract class BaseWindow : IDisposable {
 			OnVisibleChange();
 	}
 
-	internal static void DrawOutdatedMathWarning() {
-		ImGui.TextWrapped(Localization.Localize("gui.outdated-math", "The formulas used to calculate these values have not been updated for Dawntrail yet, so they may not be accurate."));
-	}
-
 	internal static void DrawCalculatedTable(IEnumerable<CalculatedStat> calculated) {
 		ImGui.BeginTable("CalcTable", 2, ImGuiTableFlags.RowBg);
 
@@ -1003,8 +999,6 @@ internal abstract class BaseWindow : IDisposable {
 	}
 
 	internal static void DrawDamageTable(IEnumerable<KeyValuePair<int, DamageValues>> data) {
-		//DrawOutdatedMathWarning();
-
 		ImGui.BeginTable("DamageTable", 6, ImGuiTableFlags.Resizable | ImGuiTableFlags.RowBg);
 
 		ImGui.TableNextRow(ImGuiTableRowFlags.Headers);

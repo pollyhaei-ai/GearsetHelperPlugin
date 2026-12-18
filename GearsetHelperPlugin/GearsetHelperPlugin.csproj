@@ -2,11 +2,11 @@
 <Project Sdk="Dalamud.NET.Sdk/13.1.0">
 
   <PropertyGroup>
-    <Version>2.6.0.1</Version>
-    <AssemblyVersion>2.6.0.1</AssemblyVersion>
-    <FileVersion>2.6.0.1</FileVersion>
+    <Version>2.6.0.2</Version>
+    <AssemblyVersion>2.6.0.2</AssemblyVersion>
+    <FileVersion>2.6.0.2</FileVersion>
     <TargetFramework>net9.0-windows7.0</TargetFramework>
-    <Description>Gearset Helper Plugin (Taiwan client / yanmucorp Dalamud API 13)</Description>
+    <Description>Gearset Helper（繁體中文伺服器版 / yanmucorp Dalamud API 13）</Description>
     <PackageProjectUrl>https://github.com/pollyhaei-ai/GearsetHelperPlugin</PackageProjectUrl>
     <Authors>Khloe Leclair</Authors>
   </PropertyGroup>

@@ -1,19 +1,19 @@
 ![](images/icon.png)
 
-# Gearset Helper Plugin（台服 / Dalamud API 13）
+# Gearset Helper（繁體中文伺服器版 / Dalamud API 13）
 
-台灣版《最終幻想XIV》用的 [KhloeLeclair/GearsetHelperPlugin](https://github.com/KhloeLeclair/GearsetHelperPlugin)（作者 Khloe Leclair）。這個分支給 [cycleapple/XIVTCLauncher](https://github.com/cycleapple/XIVTCLauncher) 搭配 [yanmucorp/Dalamud](https://github.com/yanmucorp/Dalamud) **API 13 / .NET 9**。
+《最終幻想XIV》繁體中文伺服器用的 [KhloeLeclair/GearsetHelperPlugin](https://github.com/KhloeLeclair/GearsetHelperPlugin)（作者 Khloe Leclair）分支，給 [cycleapple/XIVTCLauncher](https://github.com/cycleapple/XIVTCLauncher) 搭配 [yanmucorp/Dalamud](https://github.com/yanmucorp/Dalamud) **API 13 / .NET 9** 使用，介面為繁體中文。
 
-它會在角色與查看視窗旁顯示能力值、食物、鑲嵌與降等同步的估算，並把裝備匯出到 Etro、Ariyala、XivGear 或 Teamcraft 清單。
+它會在角色與查看視窗旁顯示能力值、食物、鑲嵌與降等同步的估算，並可把裝備匯出到 Etro、Ariyala、XivGear 或 Teamcraft 清單。
 
-**不要裝到官方 Dalamud API 14／15**（國際服 XIVLauncher）。這個組建只給台服。
+**不要裝到官方 Dalamud API 14／15**（國際服 XIVLauncher）。這個組建只給繁體中文伺服器。
 
 ## 下載
 
-- 發行頁：https://github.com/pollyhaei-ai/GearsetHelperPlugin/releases/tag/api13-tw-2.6.0.1
-- 壓縮檔：[GearsetHelperPlugin-api13-tw-2.6.0.1.zip](https://github.com/pollyhaei-ai/GearsetHelperPlugin/releases/download/api13-tw-2.6.0.1/GearsetHelperPlugin-api13-tw-2.6.0.1.zip)
+- 發行頁：https://github.com/pollyhaei-ai/GearsetHelperPlugin/releases/tag/api13-tw-2.6.0.2
+- 壓縮檔：[GearsetHelperPlugin-api13-tw-2.6.0.2.zip](https://github.com/pollyhaei-ai/GearsetHelperPlugin/releases/download/api13-tw-2.6.0.2/GearsetHelperPlugin-api13-tw-2.6.0.2.zip)
 
-版本 `2.6.0.1`，組建自 yanmucorp Dalamud `13.0.0.16`（`Dalamud.NET.Sdk` 13.1.0）。壓縮檔裡是一個 `GearsetHelperPlugin` 資料夾，含 `GearsetHelperPlugin.dll`、`GearsetHelperPlugin.json`（`DalamudApiLevel` 13）與 `i18n/`。
+版本 `2.6.0.2`（`Dalamud.NET.Sdk` 13.1.0）。壓縮檔裡是一個 `GearsetHelperPlugin` 資料夾，含 `GearsetHelperPlugin.dll`、`GearsetHelperPlugin.json`（`DalamudApiLevel` 13）與 `i18n/`。
 
 ## 安裝
 
@@ -30,21 +30,17 @@
 %AppData%\FFXIVSimpleLauncher\Profiles\<設定檔 ID>\Dalamud\devPlugins\GearsetHelperPlugin\
 ```
 
-3. 進遊戲後用 `/xldev` 啟用 Gearset Helper Plugin。同一個視窗可以重新載入。主視窗與設定按鈕都開設定。
+3. 進遊戲後用 `/xldev` 啟用 Gearset Helper。同一個視窗可以重新載入。
 
 ## 語言
 
-Dalamud 的介面語言選 **繁體中文**（語言代碼 `tw`）時，會載入 `i18n/tw.json`。可在 `/xlsettings` 裡切換。遊戲裡的物品與能力名稱來自用戶端資料，本來就是台服用語；這個翻譯只涵蓋插件自己的介面。
+Dalamud 的介面語言選 **繁體中文** 時，會載入 `i18n/tw.json`。即使 Dalamud 回報的語言代碼是 `zh`、`zh-TW` 或 `zh-HK`，這個組建也會自動對應到繁體中文，不會變回英文。遊戲裡的物品與能力名稱來自用戶端資料，本來就是繁體中文伺服器的用語；這個翻譯只涵蓋插件自己的介面。
 
-沒有選繁體中文時，Dalamud 可能回報 `en` 或 `zh`（作業系統是繁中時，兩字母代碼常常是 `zh`）。這個組建沒有 `zh.json`，那些情況會用程式裡的英文。請在 Dalamud 設定裡明確選繁體中文。
+## 使用說明
 
-## 使用狀況
-
-擁有者已在台服進遊戲看過，載入與基本使用暫時沒有問題。下面幾項仍請留意：
-
-- **品級同步 795**：等級 100 以上、又沒有另外指定品級同步時，`EquipmentSet.UpdateSync` 仍把同步品級寫死成 **795**。這是上游針對國際服寫的數字，這次沒有改。台服若已超過該品級，請在視窗裡手動填品級同步，不要只靠預設值。
-- **戰鬥公式**：`Data.cs` 的 `LevelStats` 與 `COEFFICIENTS` 是黃金的遺產時期的社群公式，沒有為台服重算。介面上若出現「公式尚未針對黃金的遺產更新」是上游原文。
-- **簽名掛鉤**：`GameFunctions` 裡有一條查看視窗的簽名，但 `Plugin` 沒有建立它，所以目前不會去掃那段特徵碼。
+- **品級同步**：等級 100 時，預設品級同步會自動跟隨目前裝備中最高的品級，不會把現有裝備降等計算。想模擬同步到較低品級時，在視窗裡手動填入品級即可（上限 999）。
+- **戰鬥公式**：使用「黃金的遺產」時期的社群公式（等級 100 基礎值與係數），估算結果僅供參考。
+- **匯出**：可匯出到 Etro（需登入或 API 金鑰）、Ariyala、XivGear（複製 JSON 貼上）或 Teamcraft 清單。生產／採集職業不能匯出到 XivGear。
 
 ## 來源
 
@@ -52,7 +48,7 @@ Dalamud 的介面語言選 **繁體中文**（語言代碼 `tw`）時，會載�
 
 ## 自行編譯
 
-`Dalamud.NET.Sdk` 13.1.0 對本機的 `Dalamud.dll` 編譯。把 `DALAMUD_HOME` 指到 yanmucorp Dalamud `13.0.0.16` 裡含有 `Dalamud.dll` 的目錄（[發行檔](https://github.com/yanmucorp/Dalamud/releases) 的 `latest.7z`，或 XIVTCLauncher 的 `Injector`）。沒有設定時，SDK 會去官方啟動器的 `%AppData%\XIVLauncher\addon\Hooks\dev\`。
+`Dalamud.NET.Sdk` 13.1.0 對本機的 `Dalamud.dll` 編譯。把 `DALAMUD_HOME` 指到 yanmucorp Dalamud 裡含有 `Dalamud.dll` 的目錄（[發行檔](https://github.com/yanmucorp/Dalamud/releases) 的 `latest.7z`，或 XIVTCLauncher 的 `Injector`）。沒有設定時，SDK 會去官方啟動器的 `%AppData%\XIVLauncher\addon\Hooks\dev\`。
 
 1. 安裝 .NET 9 SDK。`global.json` 指定 `9.0.100`，並在 9.0 功能帶內向前相容。
 2. 在這個目錄執行 `dotnet build -c Release -p:EnableWindowsTargeting=true`。
@@ -69,10 +65,8 @@ Dalamud 的介面語言選 **繁體中文**（語言代碼 `tw`）時，會載�
 
 ## English
 
-Fork of [KhloeLeclair/GearsetHelperPlugin](https://github.com/KhloeLeclair/GearsetHelperPlugin) by Khloe Leclair (MIT), for the Traditional Chinese client: yanmucorp Dalamud API 13 / .NET 9 and XIVTCLauncher. Do not install this on official Dalamud API 14 or 15.
+Fork of [KhloeLeclair/GearsetHelperPlugin](https://github.com/KhloeLeclair/GearsetHelperPlugin) by Khloe Leclair (MIT), for the Traditional Chinese server: yanmucorp Dalamud API 13 / .NET 9 and XIVTCLauncher, with a Traditional Chinese UI. Do not install this on official Dalamud API 14 or 15.
 
-Download [GearsetHelperPlugin-api13-tw-2.6.0.1.zip](https://github.com/pollyhaei-ai/GearsetHelperPlugin/releases/download/api13-tw-2.6.0.1/GearsetHelperPlugin-api13-tw-2.6.0.1.zip) and extract `GearsetHelperPlugin\` into `%AppData%\FFXIVSimpleLauncher\Dalamud\Config\devPlugins\` (or `Profiles\<id>\Dalamud\devPlugins\` when the account uses its own profile). Enable it in `/xldev`.
+Download [GearsetHelperPlugin-api13-tw-2.6.0.2.zip](https://github.com/pollyhaei-ai/GearsetHelperPlugin/releases/download/api13-tw-2.6.0.2/GearsetHelperPlugin-api13-tw-2.6.0.2.zip) and extract `GearsetHelperPlugin\` into `%AppData%\FFXIVSimpleLauncher\Dalamud\Config\devPlugins\` (or `Profiles\<id>\Dalamud\devPlugins\` when the account uses its own profile). Enable it in `/xldev`.
 
-Set Dalamud’s UI language to Traditional Chinese (`/xlsettings`). That language code is `tw`, which loads `i18n/tw.json`. Item names still come from the game client. Leaving the language on the default can report `zh` on a Traditional Chinese Windows install and will fall back to English.
-
-The owner checked basic load and use in-game on the Taiwan client and reported no problems for now. The level ≥100 item-level sync fallback is still the upstream value **795**. Dawntrail combat coefficients in `Data.cs` were not rewritten. The examine signature hook in `GameFunctions` is not constructed, so it does not run.
+The Traditional Chinese UI loads from `i18n/tw.json`; language codes `zh`, `zh-TW` and `zh-HK` are mapped onto it automatically. Item names come from the game client. At level 100 the default item-level sync follows the highest equipped item level instead of a fixed cap; type a lower value to simulate syncing down.

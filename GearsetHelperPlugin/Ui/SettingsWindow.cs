@@ -48,14 +48,14 @@ internal class SettingsWindow : Window, IDisposable {
 		WindowName = Localization.Localize("gui.settings", "Gearset Helper Settings");
 
 		int ilvl = (int) Config.FoodMinIlvl;
-		if (ImGui.DragInt(Localization.Localize("gui.settings.food-ilvl", "Food Min Ilvl"), ref ilvl, 10, 0, 610)) {
+		if (ImGui.DragInt(Localization.Localize("gui.settings.food-ilvl", "Food Min Ilvl"), ref ilvl, 10, 0, 999)) {
 			Config.FoodMinIlvl = (uint) ilvl;
 			Data.FoodMinIlvl = Config.FoodMinIlvl;
 			Config.Save();
 		}
 
 		int ilvl_dohl = (int) Config.FoodMinIlvlDoHL;
-		if (ImGui.DragInt(Localization.Localize("gui.settings.food-ilvl-dohl", "Food Min Ilvl (DoH/L)"), ref ilvl_dohl, 10, 0, 610)) {
+		if (ImGui.DragInt(Localization.Localize("gui.settings.food-ilvl-dohl", "Food Min Ilvl (DoH/L)"), ref ilvl_dohl, 10, 0, 999)) {
 			Config.FoodMinIlvlDoHL = (uint) ilvl_dohl;
 			Data.FoodMinIlvlDoHL = Config.FoodMinIlvlDoHL;
 			Config.Save();

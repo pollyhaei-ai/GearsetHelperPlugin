@@ -60,7 +60,7 @@ internal class CharacterWindow : BaseWindow {
 
 	protected override unsafe IPlayerCharacter? GetActor() {
 		// The local player is easy to deal with.
-		return Ui.Plugin.ObjectTable.LocalPlayer;
+		return Ui.Plugin.ClientState.LocalPlayer;
 	}
 
 }

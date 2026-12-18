@@ -204,13 +204,21 @@ internal class EquipmentSet {
 	internal bool UpdateSync(byte levelSync, uint ilvlSync) {
 		if (ilvlSync == 0 && Data.CheckSheets()) {
 			byte elevel = levelSync < Level ? levelSync : Level;
-			if (elevel >= 100)
-				ilvlSync = 795;
+			if (elevel >= 100) {
+				// No fixed cap: default to the highest equipped item level
+				// so current gear is shown unsynced. The user can still
+				// type a lower item level to simulate syncing down.
+				foreach (var item in Items) {
+					var data = item.Row();
+					if (data.HasValue && data.Value.LevelItem.RowId > ilvlSync)
+						ilvlSync = data.Value.LevelItem.RowId;
+				}
+			}
 			else if (Data.GrowSheet.TryGetRow(levelSync, out var growth))
 				ilvlSync = growth.ItemLevelSync;
 		}
 
-		bool changed = levelSync != LevelSync && ilvlSync != ILvlSync;
+		bool changed = levelSync != LevelSync || ilvlSync != ILvlSync;
 
 		LevelSync = levelSync;
 		ILvlSync = ilvlSync;

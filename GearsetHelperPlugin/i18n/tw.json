@@ -399,10 +399,6 @@
     "message": "用瀏覽器開啟",
     "description": "Open in Browser"
   },
-  "gui.outdated-math": {
-    "message": "這些數值使用的公式尚未針對「黃金的遺產」更新，結果可能不準確。",
-    "description": "The formulas used to calculate these values have not been updated for Dawntrail yet, so they may not be accurate."
-  },
   "gui.plugin-name": {
     "message": "裝備助手",
     "description": "Gearset Helper"

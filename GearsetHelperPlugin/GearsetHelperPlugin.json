@@ -1,9 +1,9 @@
 {
 	"Author": "Khloe Leclair",
-	"Name": "Gearset Helper Plugin",
-	"Punchline": "Display estimated stats with Examine, and export gear to Etro/Ariyala.",
-	"Description": "Displays extra information about a character's gearsets when Examine is open, and makes it easy to export gearsets to Etro or Ariyala. Taiwan client port for yanmucorp Dalamud API 13 / XIVTCLauncher. Not for official international API 14 or 15.",
-	"RepoUrl": "https://github.com/KhloeLeclair/GearsetHelperPlugin",
+	"Name": "Gearset Helper（繁中服版）",
+	"Punchline": "在角色與查看視窗旁顯示能力值估算，並匯出裝備到 Etro、Ariyala、XivGear。",
+	"Description": "在角色與查看視窗旁顯示能力值、食物、鑲嵌與降等同步的估算，並可把裝備匯出到 Etro、Ariyala、XivGear 或 Teamcraft 清單。繁體中文伺服器版，給 XIVTCLauncher 搭配 yanmucorp Dalamud API 13 使用，不要裝到官方 Dalamud API 14／15。原作者 Khloe Leclair（MIT）。",
+	"RepoUrl": "https://github.com/pollyhaei-ai/GearsetHelperPlugin",
 	"InternalName": "GearsetHelperPlugin",
 	"ApplicableVersion": "any",
 	"DalamudApiLevel": 13,
@@ -12,12 +12,14 @@
 		"gearset",
 		"examine",
 		"etro",
-		"ariyala"
+		"ariyala",
+		"xivgear"
 	],
+	"IconUrl": "https://raw.githubusercontent.com/pollyhaei-ai/GearsetHelperPlugin/main/images/icon.png",
 	"ImageUrls": [
-		"https://raw.githubusercontent.com/KhloeLeclair/GearsetHelperPlugin/main/images/image1-cropped.png",
-		"https://raw.githubusercontent.com/KhloeLeclair/GearsetHelperPlugin/main/images/image2-cropped.png",
-		"https://raw.githubusercontent.com/KhloeLeclair/GearsetHelperPlugin/main/images/image3.png",
-		"https://raw.githubusercontent.com/KhloeLeclair/GearsetHelperPlugin/main/images/image4.png"
+		"https://raw.githubusercontent.com/pollyhaei-ai/GearsetHelperPlugin/main/images/image1-cropped.png",
+		"https://raw.githubusercontent.com/pollyhaei-ai/GearsetHelperPlugin/main/images/image2-cropped.png",
+		"https://raw.githubusercontent.com/pollyhaei-ai/GearsetHelperPlugin/main/images/image3.png",
+		"https://raw.githubusercontent.com/pollyhaei-ai/GearsetHelperPlugin/main/images/image4.png"
 	]
 }

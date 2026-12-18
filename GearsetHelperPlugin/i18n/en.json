@@ -399,10 +399,6 @@
     "message": "Open in Browser",
     "description": "Open in Browser"
   },
-  "gui.outdated-math": {
-    "message": "The formulas used to calculate these values have not been updated for Dawntrail yet, so they may not be accurate.",
-    "description": "The formulas used to calculate these values have not been updated for Dawntrail yet, so they may not be accurate."
-  },
   "gui.plugin-name": {
     "message": "Gearset Helper",
     "description": "Gearset Helper"
